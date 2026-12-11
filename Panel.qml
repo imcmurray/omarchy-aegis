@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Vault.js" as Vault
 
@@ -81,13 +82,13 @@ Panel {
     return list[((root.tipIndex % list.length) + list.length) % list.length]
   }
 
-  property color background: Color.popups.background
-  property color foreground: bar ? bar.foreground : Color.popups.text
-  property color border: Color.popups.border
+  property color background: Commons.Color.popups.background
+  property color foreground: bar ? bar.foreground : Commons.Color.popups.text
+  property color border: Commons.Color.popups.border
   property var borderSpec: Border.surfaceSpec("popups", "border", border, Math.max(1, Style.space(2)))
-  property color selectedBackground: Style.selectedFillFor(foreground, Color.accent)
+  property color selectedBackground: Style.selectedFillFor(foreground, Commons.Color.accent)
   property color selectedText: foreground
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
   readonly property int cornerRadius: Style.cornerRadius
   property string fontFamily: bar ? bar.fontFamily : Style.font.family
   property int contentMargin: Style.spacing.popupPadding
@@ -873,7 +874,7 @@ Panel {
           visible: root.errorMessage !== ""
           textFormat: Text.PlainText
           text: root.errorMessage
-          color: Color.urgent
+          color: Commons.Color.urgent
           wrapMode: Text.Wrap
           font.family: root.fontFamily
           font.pixelSize: Style.font.caption
@@ -1332,8 +1333,8 @@ Panel {
                       text: root.notePreviewFor(row.entry_id)
                       padding: 0
                       background: BorderSurface {
-                        color: Color.tooltip.background
-                        borderSpec: Border.localOrSurfaceSpec("tooltip", "border", Color.tooltip.border, Color.tooltip.border, Style.normalBorderWidth)
+                        color: Commons.Color.tooltip.background
+                        borderSpec: Border.localOrSurfaceSpec("tooltip", "border", Commons.Color.tooltip.border, Commons.Color.tooltip.border, Style.normalBorderWidth)
                         radius: Style.cornerRadius
                       }
                       contentItem: Text {
@@ -1341,7 +1342,7 @@ Panel {
                         text: root.notePreviewFor(row.entry_id)
                         wrapMode: Text.Wrap
                         width: Math.min(implicitWidth, Style.space(280))
-                        color: Color.tooltip.text
+                        color: Commons.Color.tooltip.text
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
                         leftPadding: Style.spacing.controlPaddingX
@@ -1758,7 +1759,7 @@ Panel {
               implicitHeight: betaCopy.implicitHeight + Style.space(20)
               radius: root.cornerRadius
               color: Style.controlFill(false, false, root.foreground, root.accent)
-              borderSpec: Border.controlSpec("normal", Color.urgent, root.accent)
+              borderSpec: Border.controlSpec("normal", Commons.Color.urgent, root.accent)
 
               Text {
                 id: betaCopy

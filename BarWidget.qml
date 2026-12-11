@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 BarWidget {
   id: root
@@ -17,7 +18,7 @@ BarWidget {
   readonly property bool cliPresent: vault ? vault.cliPresent === true : false
   readonly property bool busy: vault ? vault.busy === true : false
 
-  readonly property color iconColor: bar ? bar.foreground : Color.foreground
+  readonly property color iconColor: bar ? bar.foreground : Commons.Color.foreground
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
   readonly property real openPanelIndicatorWidth: Style.bar.iconCanvas
@@ -62,8 +63,10 @@ BarWidget {
     if (vault && typeof vault.lock === "function") vault.lock()
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // A left or right bar is a thin column. The slot takes the bar thickness
+  // on the cross axis, and the icon stays on the edge that does not move.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
@@ -91,7 +94,12 @@ BarWidget {
 
   BarIconButton {
     id: button
-    anchors.fill: parent
+    anchors.horizontalCenter: root.vertical || root.fixedEdge === "center" ? root.horizontalCenter : undefined
+    anchors.verticalCenter: !root.vertical || root.fixedEdge === "center" ? root.verticalCenter : undefined
+    anchors.left: !root.vertical && root.fixedEdge === "start" ? root.left : undefined
+    anchors.right: !root.vertical && root.fixedEdge === "end" ? root.right : undefined
+    anchors.top: root.vertical && root.fixedEdge === "start" ? root.top : undefined
+    anchors.bottom: root.vertical && root.fixedEdge === "end" ? root.bottom : undefined
     bar: root.bar
     tooltipText: root.tooltip
     iconComponent: Component {

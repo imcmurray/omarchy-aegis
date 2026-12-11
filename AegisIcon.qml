@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs.Commons
+import qs.Commons as Commons
 
 // Google Material Symbols "encrypted_add" (Apache-2.0), painted in the
 // Omarchy theme foreground — not the Aegis site palette.
@@ -8,7 +9,7 @@ Item {
   id: root
 
   property real iconSize: Style.font.icon
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
 
   width: iconSize
   height: iconSize

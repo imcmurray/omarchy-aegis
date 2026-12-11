@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Vault.js" as Vault
 
@@ -13,7 +14,7 @@ Item {
   property alias text: input.text
   property alias password: input.password
   property alias foreground: input.foreground
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
   property string placeholderText: ""
   property bool invalid: false
   property string errorText: ""
@@ -41,15 +42,15 @@ Item {
     return ""
   }
   readonly property color hintColor: {
-    if (invalid) return Color.urgent
-    if (showCompare && !compareOk) return Color.urgent
-    if (showCompare && compareOk && !compareMustDiffer) return Color.accent
+    if (invalid) return Commons.Color.urgent
+    if (showCompare && !compareOk) return Commons.Color.urgent
+    if (showCompare && compareOk && !compareMustDiffer) return Commons.Color.accent
     if (showMeter) {
-      if (strength.role === "urgent") return Color.urgent
-      if (strength.role === "muted") return Color.muted
-      if (strength.role === "accent") return Color.accent
+      if (strength.role === "urgent") return Commons.Color.urgent
+      if (strength.role === "muted") return Commons.Color.muted
+      if (strength.role === "accent") return Commons.Color.accent
     }
-    return Color.foreground
+    return Commons.Color.foreground
   }
   readonly property string hintIcon: {
     if (invalid && errorText) return "󰀪"

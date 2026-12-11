@@ -1,12 +1,13 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Logo, full-width AEGIS, then a decrypt of POST-QUANTUM READY.
 Item {
   id: root
 
-  property color color: Color.foreground
-  property color scanColor: Color.accent
+  property color color: Commons.Color.foreground
+  property color scanColor: Commons.Color.accent
   property bool active: false
 
   property bool shown: false
